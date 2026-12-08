@@ -337,7 +337,7 @@
                     message={packet.id}
                     id={packet.id}
                 />);
-                dingSound.play();
+                if (document.hidden) dingSound.play();
                 break;
             case 'history':
                 targetSelected = true;
