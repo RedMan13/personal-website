@@ -145,6 +145,7 @@
     <div class="cover-all" id="alerts-loading">
         <div class="loader">Loading...</div>
     </div>
+    <audio src="/ding.mp3" id="notif-ding"></audio>
     <script file="jsx">
         const SingleMessage = <define
             self={false}
@@ -269,6 +270,8 @@
             </button>
         </define>
 
+        /** @type {HTMLAudioElement} */
+        const dingSound = document.getElementById('notif-ding');
         const messages = document.getElementById('messages');
         const content = document.getElementById('content');
         const send = document.getElementById('send');
@@ -334,6 +337,7 @@
                     message={packet.id}
                     id={packet.id}
                 />);
+                dingSound.play();
                 break;
             case 'history':
                 targetSelected = true;
