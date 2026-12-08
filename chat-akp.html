@@ -238,6 +238,7 @@
                         <div/>
                     </a>}
                 {(() => {
+                    if (!this.content) return;
                     const content = <div class="content"/>;
                     content.innerHTML = marked
                         .use(markedFootnote())
