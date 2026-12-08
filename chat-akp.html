@@ -337,7 +337,7 @@
                     message={packet.id}
                     id={packet.id}
                 />);
-                if (document.hidden) dingSound.play();
+                if (packet.author !== userId) dingSound.play();
                 break;
             case 'history':
                 targetSelected = true;
